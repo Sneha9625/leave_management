@@ -44,14 +44,12 @@
         "recharts": "^2.15.2",
         "sonner": "^2.0.3",
         "tailwind-merge": "*",
-        "vaul": "^1.1.2"
-    },
-    "devDependencies": {
-        "@vitejs/plugin-react-swc": "^3.10.2",
-        "vite": "6.3.5"
+        "vaul": "^1.1.2",
+        "vite": "6.3.5",
+        "@vitejs/plugin-react-swc": "^3.10.2"
     },
     "scripts": {
         "dev": "vite",
-        "build": "npx vite build"
+        "build": "vite build"
     }
 }
