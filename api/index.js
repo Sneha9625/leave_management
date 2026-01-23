@@ -14,13 +14,22 @@ const connectDB = async () => {
     return cachedDb;
   }
 
+  // Debug: Check if MONGODB_URI exists
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI environment variable is not set');
+  }
+
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI);
+    const conn = await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000,
+      socketTimeoutMS: 45000,
+    });
     cachedDb = conn;
     console.log('MongoDB Connected');
     return conn;
   } catch (error) {
-    console.error('Error connecting to MongoDB:', error.message);
+    console.error('MongoDB Connection Error:', error.message);
+    console.error('MONGODB_URI exists:', !!process.env.MONGODB_URI);
     throw error;
   }
 };
@@ -57,7 +66,9 @@ app.get('/api/health', (req, res) => {
   res.json({
     success: true,
     message: 'Server is running',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    mongodbConfigured: !!process.env.MONGODB_URI,
+    dbState: mongoose.connection.readyState
   });
 });
 
