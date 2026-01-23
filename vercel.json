@@ -2,7 +2,7 @@
   "version": 2,
   "buildCommand": "cd client && npm install --include=dev && npm run build",
   "outputDirectory": "client/dist",
-  "installCommand": "npm install && cd client && npm install --include=dev && cd ../server && npm install",
+  "installCommand": "npm install",
   "framework": null,
   "rewrites": [
     {
