@@ -10,6 +10,7 @@ const app = express();
 let cachedDb = null;
 
 const connectDB = async () => {
+  // If already connected, return cached connection
   if (cachedDb && mongoose.connection.readyState === 1) {
     return cachedDb;
   }
@@ -20,16 +21,23 @@ const connectDB = async () => {
   }
 
   try {
+    // Set mongoose to use strictQuery
+    mongoose.set('strictQuery', true);
+    
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 10000,
+      serverSelectionTimeoutMS: 15000,
       socketTimeoutMS: 45000,
+      maxPoolSize: 10,
+      minPoolSize: 1,
+      bufferCommands: true,
     });
+    
     cachedDb = conn;
-    console.log('MongoDB Connected');
+    console.log('MongoDB Connected to:', conn.connection.host);
     return conn;
   } catch (error) {
     console.error('MongoDB Connection Error:', error.message);
-    console.error('MONGODB_URI exists:', !!process.env.MONGODB_URI);
+    cachedDb = null; // Reset cache on error
     throw error;
   }
 };
